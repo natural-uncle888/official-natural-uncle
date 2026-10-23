@@ -816,7 +816,64 @@ body.dark #offer-modal .offer-panel,
 html.dark #offer-modal .offer-panel a,
 body.dark #offer-modal .offer-panel a,
 [data-theme="dark"] #offer-modal .offer-panel a { color:#93c5fd; }
-</style></head>
+</style><!-- Google tag (gtag.js) - Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y1M01156XR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Y1M01156XR');
+</script>
+<!-- 自然大叔重要按鈕點擊追蹤：預約、價格、案例、LINE、電話 -->
+<script>
+(function () {
+  function getCtaType(link, url) {
+    const label = ((link.getAttribute('aria-label') || '') + ' ' + (link.textContent || '')).trim().toLowerCase();
+
+    if (url.protocol === 'tel:') return 'phone';
+    if (url.protocol === 'mailto:') return 'email';
+    if (url.hostname === 'line.me' || /line/i.test(url.hostname) || label.includes('line')) return 'line';
+    if (url.hostname === 'booking.naturaluncle.com' || url.hostname.includes('booking.') || label.includes('預約') || url.pathname.toLowerCase().includes('booking')) return 'booking';
+    if (url.hostname === 'photos.naturaluncle.com' || label.includes('案例') || label.includes('照片') || url.hostname.includes('photos.')) return 'photos';
+    if (url.hostname === 'price.naturaluncle.com' || label.includes('價格') || label.includes('價目') || url.pathname.toLowerCase().includes('pricing')) return 'pricing';
+
+    return '';
+  }
+
+  document.addEventListener('click', function (event) {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+
+    const href = (link.getAttribute('href') || '').trim();
+    if (!href || href.startsWith('#') || /^javascript:/i.test(href)) return;
+
+    let url;
+    try {
+      url = new URL(href, window.location.href);
+    } catch (error) {
+      return;
+    }
+
+    const ctaType = getCtaType(link, url);
+    if (!ctaType || typeof window.gtag !== 'function') return;
+
+    const linkText = ((link.getAttribute('aria-label') || link.textContent || '').trim().replace(/\s+/g, ' ')).slice(0, 80);
+    const safeLinkUrl = (url.protocol === 'http:' || url.protocol === 'https:')
+      ? url.origin + url.pathname
+      : url.protocol === 'tel:' ? 'tel:' + url.pathname : url.protocol;
+
+    window.gtag('event', 'cta_click', {
+      cta_type: ctaType,
+      link_url: safeLinkUrl,
+      link_text: linkText,
+      page_path: window.location.pathname,
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+
+</head>
 <body data-theme="" id="top">
 <!-- Header -->
 <header class="bg-white/90 sticky top-0 backdrop-blur z-50 border-b">
