@@ -1,5 +1,37 @@
 [
   {
+    "id": "ann-20261226-cny2027",
+    "type": "announce",
+    "pinned": true,
+    "badge": "年前預約",
+    "ui": "gold",
+    "toggleUi": "",
+    "ctaUi": "",
+    "toggleVariant": "",
+    "ctaVariant": "",
+    "title": "年前清洗預約公告｜除夕前時段有限，建議提早安排",
+    "period": "即日起－2027/02/03（除夕 2/5）",
+    "startsAt": "2026-12-26",
+    "endsAt": "2027-02-03",
+    "summaryButtonText": "查看年前預約說明",
+    "summaryFormat": "html",
+    "bulletsFormat": "html",
+    "summary": "農曆新年將至（除夕 2027/02/05），<br>\n年前是清洗預約旺季，時段有限，<br>\n建議提早預約冷氣、直立式洗衣機、水塔與自來水管清洗，<br>\n乾乾淨淨迎新年。<br><br>\n<span style=\"color:#d46b08;\"><b>揪團預約更容易安排！</b></span><br>\n同址 3 台以上優先安排完整時段，<br>\n可與親友或鄰居一同預約，提高排程效率。<br><br>",
+    "bullets": [
+      "<b>📌 年前排程原則</b><br>",
+      "同一地點 3 台（含）以上清洗，優先安排完整時段<br>",
+      "單台或 1～2 台案件，將視行程穿插空檔安排<br>",
+      "同區域顧客，優先協調集中同日施作（需時間可配合）<br><br>",
+      "<b>📌 預約建議</b><br>",
+      "年前時段有限，建議提早預約<br>",
+      "完工提供 14 天保固，可開立發票<br><br>"
+    ],
+    "cta": {
+      "text": "立即預約清洗",
+      "href": "https://booking.naturaluncle.com/"
+    }
+  },
+  {
     "type": "announce",
     "pinned": true,
     "badge": "中秋佳節",
@@ -128,7 +160,7 @@
     "title": "清洗旺季預約公告｜揪團更快安排",
     "period": "",
     "startsAt": "2026-04-22",
-    "endsAt": "",
+    "endsAt": "2026-10-10",
     "summaryButtonText": "查看排程說明",
     "summaryFormat": "html",
     "bulletsFormat": "html",
