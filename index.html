@@ -1,16 +1,24 @@
 <!DOCTYPE html>
+<!--
+修改日期：2026-12-15
+修改重點：
+- 服務範圍文案與 JSON-LD areaServed 改為除宜蘭、花蓮、台東、屏東外 18 縣市，依清洗數量適當安排
+- Cloudinary 統一為 dvz4druzc，favicon 合併為單一 64x64 小圖
+- 頁首 Logo 改用 logo-horizontal-960.webp，移除強制抓 4.0 MB 原圖的 srcset 與重複的深色版圖片
+- 頁尾 Logo 由不存在的 logo-mark.JPG 改為 logo-mark-288.webp
+- 移除失效的 /works/manifest.json 工作日誌腳本、無開啟程式的優惠彈窗、無用 preconnect
+-->
 
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>自然大叔｜官方網站</title>
-<link rel="icon" type="image/png" href="https://res.cloudinary.com/dijzndzw2/image/upload/v1757176751/logo-3_hddq08.png"/>
 <meta content="專業到府清洗：冷氣、直立式洗衣機、水塔、自來水管。透明價格、到府快速、提供保固與發票。立即以 LINE/電話預約。" name="description"/>
 <link href="https://naturaluncle.com/" rel="canonical"/>
 <script src="https://cdn.tailwindcss.com"></script>
 <!-- Favicon / Icons -->
-<link href="https://res.cloudinary.com/dvz4druzc/image/upload/v1757176751/logo-3_hddq08.png" rel="icon" type="image/png"/>
+<link href="https://res.cloudinary.com/dvz4druzc/image/upload/w_64,h_64,c_fill,f_auto,q_auto/v1757176751/logo-3_hddq08.png" rel="icon" type="image/png"/>
 <!-- Open Graph -->
 <meta content="自然大叔｜冷氣・洗衣機・水塔・自來水管清洗" property="og:title"/>
 <meta content="專業到府清洗｜透明價格｜完工保固｜可開立發票" property="og:description"/>
@@ -19,9 +27,6 @@
 <meta content="https://naturaluncle.com/" property="og:url"/>
 <!-- （可選）SaaS 圖片預連線：用到哪個就留哪個 -->
 <link crossorigin="" href="https://res.cloudinary.com" rel="preconnect"/>
-<link crossorigin="" href="https://ik.imagekit.io" rel="preconnect"/>
-<link crossorigin="" href="https://ucarecdn.com" rel="preconnect"/>
-<link crossorigin="" href="https://imagedelivery.net" rel="preconnect"/>
 <!-- 結構化資料 -->
 <script type="application/ld+json">
   {
@@ -32,7 +37,8 @@
     "url":"https://naturaluncle.com/",
     "telephone":"+886-912-356-331",
     "priceRange":"$$",
-    "areaServed":"台北、新北、基隆",
+    "description":"除了宜蘭、花蓮、台東、屏東之外，其他地區依清洗數量適當安排。",
+    "areaServed":["基隆市","台北市","新北市","桃園市","新竹市","新竹縣","苗栗縣","台中市","彰化縣","南投縣","雲林縣","嘉義市","嘉義縣","台南市","高雄市","澎湖縣","金門縣","連江縣"],
     "openingHours":"Mo-Sa 09:00-20:00",
     "sameAs":["https://line.me/R/ti/p/@uncle888"],
     "serviceType":["冷氣清洗","直立式洗衣機清洗","水塔清洗","自來水管清洗"],
@@ -786,36 +792,6 @@ body.dark #works-teaser .bg-white, body.dark #works-teaser .bg-gray-50, body.dar
 [data-theme="dark"] #works-teaser .bg-white, [data-theme="dark"] #works-teaser .bg-gray-50, [data-theme="dark"] #works-teaser .bg-gray-100 {
   background-color:#0f0f0f !important;
 }
-</style><style>
-/* Polished Offer Modal */
-#offer-modal { display:flex; align-items:center; justify-content:center; padding: 1rem; }
-#offer-modal.hidden { display:none; }
-#offer-modal .offer-overlay { background: rgba(0,0,0,.55); backdrop-filter: blur(2px); }
-#offer-modal .offer-panel { background:#ffffff; color:#111827; border-radius: 1rem; box-shadow: 0 24px 60px rgba(0,0,0,.28); }
-#offer-modal .offer-title { margin-top: .25rem; }
-#offer-modal .offer-body { margin-top: .25rem; }
-#offer-modal .offer-close { width: 2rem; height: 2rem; border: 0; background: transparent; color: inherit; font-size: 1.5rem; line-height: 1; opacity: .7; cursor: pointer; }
-#offer-modal .offer-close:hover { opacity: 1; transform: scale(1.06); }
-#offer-modal .offer-panel a { color: #0ea5e9; text-decoration: underline; }
-#offer-modal .offer-panel p { margin: .25rem 0 .5rem; }
-#offer-modal .offer-panel ul { padding-left: 1.2rem; margin: .25rem 0 .5rem; }
-#offer-modal .offer-panel li { margin: .2rem 0; list-style: disc; }
-
-/* Entry animation */
-@keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(.98);} to { opacity: 1; transform: none; } }
-#offer-modal .offer-panel { animation: modal-in .18s ease-out; }
-
-/* Dark mode */
-@media (prefers-color-scheme: dark) {
-  #offer-modal .offer-panel { background:#121212; color:#eaeaea; }
-  #offer-modal .offer-panel a { color:#93c5fd; }
-}
-html.dark #offer-modal .offer-panel,
-body.dark #offer-modal .offer-panel,
-[data-theme="dark"] #offer-modal .offer-panel { background:#121212; color:#eaeaea; }
-html.dark #offer-modal .offer-panel a,
-body.dark #offer-modal .offer-panel a,
-[data-theme="dark"] #offer-modal .offer-panel a { color:#93c5fd; }
 </style><!-- Google tag (gtag.js) - Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y1M01156XR"></script>
 <script>
@@ -879,8 +855,7 @@ body.dark #offer-modal .offer-panel a,
 <header class="bg-white/90 sticky top-0 backdrop-blur z-50 border-b">
 <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
 <a class="flex items-center gap-3" href="index.html">
-<img alt="自然大叔 Natural Uncle" class="brand-logo block dark:hidden" height="80" src="https://res.cloudinary.com/dvz4druzc/image/fetch/f_auto,q_auto/logo-horizontal.png" srcset="logo-horizontal.png 1x, logo-horizontal.png 2x" width="320"/>
-<img alt="" aria-hidden="true" class="brand-logo hidden dark:block drop-shadow-[0_0_8px_rgba(0,0,0,.35)]" height="80" src="https://res.cloudinary.com/dvz4druzc/image/fetch/f_auto,q_auto/logo-horizontal.png" srcset="logo-horizontal.png 1x, logo-horizontal.png 2x" width="320"/>
+<img alt="自然大叔 Natural Uncle" class="brand-logo block" decoding="async" fetchpriority="high" height="305" src="logo-horizontal-960.webp" width="960"/>
 <span class="sr-only">自然大叔 Natural Uncle</span>
 </a>
 <nav class="hidden md:flex gap-6 text-sm">
@@ -1119,7 +1094,7 @@ body.dark #offer-modal .offer-panel a,
 <div class="p-5 rounded-2xl border">
 <h3 class="font-bold">服務資訊</h3>
 <ul class="mt-3 text-sm">
-<li>服務範圍：皆可服務（除宜、花、東、屏）</li>
+<li>服務範圍：除了宜蘭、花蓮、台東、屏東之外，其他地區依清洗數量適當安排</li>
 <li>可附照片估價／可開立發票／14 天售後保固</li>
 <li>施工前請確保水電正常供應，並協助保留必要空間</li>
 </ul>
@@ -1129,7 +1104,7 @@ body.dark #offer-modal .offer-panel a,
 <!-- Footer -->
 <footer class="bg-white border-t">
 <div class="max-w-6xl mx-auto px-4 py-8 text-sm muted flex items-center gap-3">
-<img alt="" class="h-10 md:h-12 w-auto opacity-80 dark:opacity-90" height="96" loading="lazy" src="logo-mark.JPG" width="96"/>
+<img alt="" class="h-10 md:h-12 w-auto opacity-80 dark:opacity-90" decoding="async" height="192" loading="lazy" src="logo-mark-288.webp" width="288"/>
 <span>© <span id="year"></span> 自然大叔 Natural Uncle｜統編：88537528</span>
 </div>
 </footer>
@@ -1196,178 +1171,7 @@ body.dark #offer-modal .offer-panel a,
       onScroll();
     })();
   </script>
-<!-- ★ 新增：工作日誌（SaaS 圖片 / manifest.json）整合腳本 -->
-<script>
-  /* ========= SaaS 圖片（Cloudinary / ImageKit / Uploadcare / Cloudflare Images）=========
-     - 從 /works/manifest.json 讀取案例
-     - 支援 public_id（自動拼轉檔參數）或完整 URL（直接使用）
-     - 會沿用 #filterService / #filterDate / #filterKeyword / #workGrid / #btnMore
-  ====================================================================================== */
 
-  /* ---- 必填設定（依你的供應商填一個或多個） ---- */
-  const CONFIG = {
-    manifestPath: '/works/manifest.json',
-    cloudinary: { cloudName: 'dvz4druzc' },                            // ← Cloudinary
-    imagekit:   { baseUrl: 'https://ik.imagekit.io/YOUR_IMAGEKIT_ID' },     // ← ImageKit Base URL
-    uploadcare: { baseCdn: 'https://ucarecdn.com' },                         // ← Uploadcare CDN（固定）
-    cloudflare: { accountHash: 'YOUR_ACCOUNT_HASH', variant: 'public' }      // ← Cloudflare Images 須先建立 variant 名稱
-  };
-
-  /* ---- 小工具 ---- */
-  const $ = s => document.querySelector(s);
-  const $$ = s => Array.from(document.querySelectorAll(s));
-  function daysBetween(d){ const ms=(new Date())-new Date(d+'T00:00:00'); return Math.floor(ms/86400000); }
-  function matchKeyword(w,kw){ if(!kw) return true; kw=kw.trim(); return [w.city,w.area,w.service,w.note].some(x=>(x||'').includes(kw)); }
-
-  /* 依 provider 產生最佳化圖片 URL（或直接回傳完整 URL） */
-  function buildUrl(provider, idOrUrl, width=1600){
-    if(!idOrUrl) return '';
-    if(/^https?:\/\//i.test(idOrUrl)) return idOrUrl; // 已是完整網址
-    switch((provider||'').toLowerCase()){
-      case 'cloudinary': {
-        const c = CONFIG.cloudinary.cloudName;
-        return `https://res.cloudinary.com/${c}/image/upload/f_auto,q_auto,w_${width}/${encodeURIComponent(idOrUrl)}`;
-      }
-      case 'imagekit': {
-        const base = CONFIG.imagekit.baseUrl.replace(/\/$/,'');
-        return `${base}/${idOrUrl}?tr=f-auto,q-85,w-${width}`;
-      }
-      case 'uploadcare': {
-        const cdn = CONFIG.uploadcare.baseCdn.replace(/\/$/,'');
-        return `${cdn}/${idOrUrl}/-/format/auto/-/quality/smart/-/resize/${width}/`;
-      }
-      case 'cloudflare': {
-        const { accountHash, variant } = CONFIG.cloudflare;
-        return `https://imagedelivery.net/${accountHash}/${encodeURIComponent(idOrUrl)}/${encodeURIComponent(variant)}`;
-      }
-      default: return idOrUrl;
-    }
-  }
-
-  /* 卡片模板（帶前後對比滑桿） */
-  function workCard(w){
-    const when = daysBetween(w.date)===0 ? '（本日）' : '';
-    const title = `${w.date}${when}・${w.city||''}${w.area||''}・${w.service||''}`;
-    const prov = (w.provider || 'url').toLowerCase();
-    const be = buildUrl(prov, w.before);
-    const af = buildUrl(prov, w.after);
-    const altBefore = `${w.city||''}${w.area||''}${w.service||''} 清洗前`;
-    const altAfter  = `${w.city||''}${w.area||''}${w.service||''} 清洗後`;
-
-    return `
-    <article class="card p-0 overflow-hidden">
-      <div class="p-4 border-b flex items-center justify-between">
-        <div class="text-sm font-semibold">${title}</div>
-        <span class="text-xs muted">${w.id||''}</span>
-      </div>
-      <div class="p-4">
-        <div class="ba" data-id="${w.id||''}">
-          <span class="ba-label">清洗前</span>
-          <span class="ba-label after">清洗後</span>
-          <img class="ba-img" src="${be}" alt="${altBefore}" loading="lazy" width="1600" height="900">
-          <div class="after"><img class="ba-img" src="${af}" alt="${altAfter}" loading="lazy" width="1600" height="900"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="前後對比滑桿（0%前→100%後）">
-        </div>
-        ${w.note ? `<p class="mt-3 text-sm muted">${w.note}</p>` : ''}
-      </div>
-    </article>`;
-  }
-
-  /* 狀態與流程 */
-  let ALL_WORKS = [], currentFiltered = [];
-  let pageSize = 8, page = 1;
-
-  async function loadWorks(){
-    try{
-      const res = await fetch(CONFIG.manifestPath + '?v=' + Date.now(), { cache:'no-store' });
-      if(!res.ok) throw new Error('manifest 載入失敗');
-      const data = await res.json();
-      if(!Array.isArray(data)) throw new Error('manifest 格式應為陣列');
-
-      ALL_WORKS = data.map(x => ({
-        id: x.id || crypto.randomUUID(),
-        date: x.date || new Date().toISOString().slice(0,10),
-        service: x.service || '',
-        city: x.city || '',
-        area: x.area || '',
-        note: x.note || '',
-        provider: (x.provider || 'url').toLowerCase(),
-        before: x.before,
-        after:  x.after
-      }));
-    }catch(e){
-      console.error(e);
-      ALL_WORKS = [];
-    }
-  }
-
-  function applyFilters(){
-    const svc = $('#filterService')?.value || 'all';
-    const range = $('#filterDate')?.value || '7';
-    const kw = $('#filterKeyword')?.value || '';
-
-    const filtered = ALL_WORKS
-      .filter(w => svc==='all' ? true : w.service===svc)
-      .filter(w => {
-        if(range==='all') return true;
-        if(range==='1')  return daysBetween(w.date) <= 0;
-        if(range==='7')  return daysBetween(w.date) <= 7;
-        if(range==='30') return daysBetween(w.date) <= 30;
-        return true;
-      })
-      .filter(w => matchKeyword(w, kw))
-      .sort((a,b) => b.date.localeCompare(a.date));
-
-    currentFiltered = filtered;
-    const cnt = $('#workCount'); if(cnt) cnt.textContent = filtered.length;
-    page = 1;
-    renderPage();
-  }
-
-  function renderPage(){
-    const grid = $('#workGrid');
-    if(!grid) return;
-
-    if(currentFiltered.length===0){
-      grid.innerHTML = `<div class="muted text-sm">目前尚無工作日誌，歡迎稍後再來看看。</div>`;
-      $('#btnMore')?.classList.add('is-hidden');
-      return;
-    }
-
-    const slice = currentFiltered.slice(0, page*pageSize);
-    grid.innerHTML = slice.map(workCard).join('');
-    initBeforeAfter();
-
-    const more = $('#btnMore');
-    if(more){
-      if(slice.length >= currentFiltered.length){ more.classList.add('is-hidden'); }
-      else { more.classList.remove('is-hidden'); }
-    }
-  }
-
-  function initBeforeAfter(){
-    $$('.ba').forEach(el=>{
-      const range = el.querySelector('input[type="range"]');
-      const after = el.querySelector('.after');
-      const sync = ()=>{ after.style.width = range.value + '%'; };
-      sync();
-      range.addEventListener('input', sync, { passive:true });
-    });
-  }
-
-  async function initDiary(){
-    await loadWorks();
-    $('#filterService')?.addEventListener('change', applyFilters);
-    $('#filterDate')?.addEventListener('change', applyFilters);
-    $('#filterKeyword')?.addEventListener('input', ()=>{ applyFilters(); });
-    $('#btnMore')?.addEventListener('click', ()=>{ page += 1; renderPage(); });
-    applyFilters();
-  }
-
-  initDiary();
-  </script>
-
-<div class="fixed inset-0 hidden z-50" id="offer-modal"><div class="offer-overlay absolute inset-0" data-close="offer"></div><div class="offer-panel relative max-w-xl w-[92%] p-6 md:p-7 rounded-2xl shadow-2xl"><button aria-label="關閉" class="offer-close absolute top-2 right-2" data-close="offer">×</button><h3 class="offer-title text-xl font-bold mb-2" id="offer-title">優惠內容</h3><div class="offer-body text-sm leading-6" id="offer-body"></div></div></div>
 
 <script>
 (async () => {

@@ -1,3 +1,8 @@
+# 修改日期：2026-12-15
+# 修改重點：保留舊網址 301 轉址；新增安全標頭（nosniff、Referrer-Policy、
+# X-Frame-Options、Permissions-Policy）、圖片 7 天快取、news.json 不快取、
+# 兩支公告後台 noindex 與 no-store 標頭。刻意不加 CSP，需另行測試。
+#
 # 自然大叔官方網站：舊 Netlify 網址永久轉址到正式網域
 # 保留原路徑，例如 /pricing.html -> https://naturaluncle.com/pricing.html
 [[redirects]]
@@ -5,3 +10,47 @@
   to = "https://naturaluncle.com/:splat"
   status = 301
   force = true
+
+# P0 fix 2026-12-15: security + cache headers.
+# No CSP here on purpose: pages use Tailwind Play CDN, inline scripts,
+# GA4, Cloudinary and (admin only) the GitHub API, so a CSP needs its
+# own tested pass instead of being bolted on.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/og.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/logo-mark.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/news.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/admin-news.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/news-admin.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"

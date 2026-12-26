@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+修改日期：2026-12-15
+修改重點：首頁與價格頁 lastmod 由 2026-10-07 更新為 2026-12-15
+-->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://naturaluncle.com/</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://naturaluncle.com/pricing.html</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

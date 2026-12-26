@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+修改日期：2026-12-15
+修改重點：
+- favicon 與頁首小圖 Cloudinary 統一為 dvz4druzc，並改用 64x64 / 96x96 轉檔小圖
+- 頁尾 Logo 由 2.3 MB 的 logo-mark.png 改為 logo-mark-288.webp
+-->
 
 <html lang="zh-Hant">
 <head>
@@ -15,7 +21,7 @@
 <meta content="website" property="og:type"/>
 <meta content="https://naturaluncle.com/pricing.html" property="og:url"/>
 <!-- 新增 favicon -->
-<link href="https://res.cloudinary.com/dijzndzw2/image/upload/v1757176751/logo-3_hddq08.png" rel="icon" type="image/png"/>
+<link href="https://res.cloudinary.com/dvz4druzc/image/upload/w_64,h_64,c_fill,f_auto,q_auto/v1757176751/logo-3_hddq08.png" rel="icon" type="image/png"/>
 <style>
     /* 基本主題變數（預設跟隨系統） */
     :root{
@@ -287,7 +293,7 @@
 <!-- 第一行：品牌（左右留白，避免擠壓） -->
 <div class="flex items-center justify-between">
 <a aria-label="返回首頁" class="flex items-center gap-2" href="index.html">
-<img alt="自然大叔" class="h-8 w-8 rounded-md" src="https://res.cloudinary.com/dijzndzw2/image/upload/v1757176751/logo-3_hddq08.png"/>
+<img alt="自然大叔" class="h-8 w-8 rounded-md" decoding="async" height="96" src="https://res.cloudinary.com/dvz4druzc/image/upload/w_96,h_96,c_fill,f_auto,q_auto/v1757176751/logo-3_hddq08.png" width="96"/>
 <span class="font-extrabold tracking-tight">自然大叔</span>
 </a>
 <span aria-hidden="true" class="w-8 h-8"></span>
@@ -490,7 +496,7 @@
 <!-- Footer -->
 <footer class="bg-white border-t">
 <div class="max-w-6xl mx-auto px-4 py-8 text-sm muted flex items-center gap-3">
-<img alt="" class="h-10 md:h-12 w-auto opacity-80 dark:opacity-90" height="96" loading="lazy" src="logo-mark.png" width="96"/>
+<img alt="" class="h-10 md:h-12 w-auto opacity-80 dark:opacity-90" decoding="async" height="192" loading="lazy" src="logo-mark-288.webp" width="288"/>
 <span>© <span id="year"></span> 自然大叔 Natural Uncle｜統編：88537528</span>
 </div>
 </footer>
